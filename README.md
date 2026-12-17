@@ -37,3 +37,13 @@ https://uglydev-k2.github.io/installease-site/
 ## Logo
 
 The Hub House logo is in `img/favicon.svg` (mark) and inline in the header and footer. The full brand kit (SVG + PNG files) lives in the separate `installease-brand/logo/` folder.
+
+## Photography
+
+The photos in `img/photos/` are free Unsplash images (Unsplash License), used to illustrate the kind of spaces InstallEase works in. **They are not InstallEase installations.** The page labels them "Illustrative image" and credits the photographers in the footer: @elite_prop19 (hero house), @prydumanodesign (short-let living room), @___atmos (office), @kirill2020 (network patch panel), @alextyson195 (door and keypad) and @huumsauna (wall control panels).
+
+Replace them with photos of your own completed work once you have them. Keep the same file names and sizes (WebP, about 1400 px wide plus a half-size copy) or update the `srcset` in `index.html`, and remove the "Illustrative image" captions and footer credit when every photo is your own.
+
+## Fonts
+
+Fraunces (headings), Atkinson Hyperlegible Next (body) and IBM Plex Mono (technical labels and device states) are self-hosted in `fonts/` under the SIL Open Font License; the licence texts are alongside.

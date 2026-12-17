@@ -74,6 +74,8 @@
     lastAction: null
   };
 
+  /* HH:MM stamp for the controller's event log */
+  const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   const canUse = (source) => !SOURCES[source].needsInternet || state.internet;
   const deviceStateText = (id) => (state.devices[id] ? DEVICES[id].on : DEVICES[id].off);
 
@@ -94,7 +96,7 @@
       return false;
     }
     state.devices[id] = value;
-    state.lastAction = `${DEVICES[id].name} ${deviceStateText(id).toLowerCase()} · via ${SOURCES[source].label}`;
+    state.lastAction = `${clock()}  ${DEVICES[id].name} ${deviceStateText(id).toLowerCase()} · via ${SOURCES[source].label}`;
     announce(`${DEVICES[id].name}: ${deviceStateText(id)}.${source === 'local' ? ' Works locally.' : ''}`);
     return true;
   }
@@ -134,7 +136,7 @@
     if (state.voice.status === 'idle') return;
     clearTimeout(state.voice.timer);
     state.voice = { status: 'idle', command: null, timer: null };
-    state.lastAction = 'Voice command not completed: the internet connection was lost';
+    state.lastAction = `${clock()}  Voice command not completed: the internet connection was lost`;
   }
 
   function dispatch(action, el) {
@@ -169,7 +171,7 @@
         }
         state.devices.livingLight = false;
         state.devices.bedroomLight = false;
-        state.lastAction = `All lights off · via ${SOURCES.remote.label}`;
+        state.lastAction = `${clock()}  All lights off · via ${SOURCES.remote.label}`;
         announce('All lights switched off from the phone app.');
         break;
 
@@ -206,7 +208,7 @@
     bind('internetSummary', internet
       ? 'Connected. Every feature is available.'
       : 'Offline. Local automation is still running inside the property.');
-    bind('hubStatus', `Local hub running · Internet ${internet ? 'on' : 'off'}`);
+    bind('hubStatus', internet ? 'Local control active · cloud link up' : 'Local control active · cloud link down');
 
     // SVG classes
     house.classList.toggle('is-offline', !internet);
@@ -385,16 +387,16 @@
     return enquiry.pkg ? `${base} I am interested in: ${enquiry.pkg}.` : base;
   }
 
+  /* Every [data-whatsapp] link (contact panel, footer) gets the same prefilled chat. */
   function updateWhatsApp() {
-    const link = $('#whatsapp-link');
-    if (!link) return;
     const number = String(CONFIG.whatsappNumber).replace(/\D/g, '');
-    if (isSet(CONFIG.whatsappNumber) && /^\d{10,15}$/.test(number)) {
+    if (!isSet(CONFIG.whatsappNumber) || !/^\d{10,15}$/.test(number)) return;
+    $$('[data-whatsapp]').forEach((link) => {
       link.href = `https://wa.me/${number}?text=${encodeURIComponent(whatsappMessage())}`;
       link.target = '_blank';
       link.rel = 'noopener';
       link.dataset.configured = 'true';
-    }
+    });
   }
 
   function initContactDetails() {
@@ -422,14 +424,13 @@
     }
 
     // Unconfigured WhatsApp: never send visitors to a broken wa.me link; explain instead.
-    const link = $('#whatsapp-link');
     updateWhatsApp();
-    link.addEventListener('click', (event) => {
+    $$('[data-whatsapp]').forEach((link) => link.addEventListener('click', (event) => {
       if (link.dataset.configured === 'true') return;
       event.preventDefault();
       const note = $('#whatsapp-note');
-      note.hidden = false;
-    });
+      if (note) note.hidden = false;
+    }));
   }
 
   /* ---------------------------------------------------------
