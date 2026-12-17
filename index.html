@@ -79,13 +79,13 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-stage">
-        <img class="hero-photo photo"
+        <img class="hero-photo photo" data-parallax="40"
              src="img/photos/hero-house-dusk-2000.webp"
              srcset="img/photos/hero-house-dusk-1000.webp 1000w, img/photos/hero-house-dusk-2000.webp 2000w"
              sizes="100vw" width="2000" height="1321" fetchpriority="high"
              alt="A contemporary two-storey house with flat roofs at dusk, warm lights glowing on the balconies, carport and boundary wall.">
         <div class="hero-shade" aria-hidden="true"></div>
-        <div class="container hero-copy">
+        <div class="container hero-copy" data-reveal="group">
           <p class="label label-light">Home &amp; office automation · Tema &amp; Accra, Ghana</p>
           <h1 id="hero-title">Intelligent spaces. Reliable control. <span class="hero-accent">Even offline.</span></h1>
           <p class="hero-lede">
@@ -100,7 +100,7 @@
       </div>
 
       <div class="container">
-        <ul class="spec-strip" aria-label="What a typical system controls">
+        <ul class="spec-strip" data-reveal="group" aria-label="What a typical system controls">
           <li><span class="spec-key">Lighting scenes</span><span class="spec-val"><i class="dot dot-on" aria-hidden="true"></i>Runs locally</span></li>
           <li><span class="spec-key">Gate &amp; door access</span><span class="spec-val"><i class="dot dot-on" aria-hidden="true"></i>Runs locally</span></li>
           <li><span class="spec-key">AC &amp; fan schedules</span><span class="spec-val"><i class="dot dot-on" aria-hidden="true"></i>Runs locally</span></li>
@@ -112,7 +112,7 @@
     <!-- ============ 01 INTERACTIVE DEMONSTRATION ============ -->
     <section class="demo-section" id="demo" tabindex="-1" aria-labelledby="demo-title">
       <div class="container">
-        <header class="section-head section-head-split section-head-dark">
+        <header data-reveal class="section-head section-head-split section-head-dark">
           <div>
             <p class="label"><span class="label-num">01</span> Live demonstration</p>
             <h2 id="demo-title">Switch the internet off. See what keeps working.</h2>
@@ -121,7 +121,7 @@
         </header>
 
         <!-- Simulation control: sits outside the product UI because it stands in for the outside world -->
-        <div class="sim-bar">
+        <div class="sim-bar" data-reveal>
           <div class="sim-text">
             <p class="sim-label">Simulate</p>
             <p class="sim-summary" id="net-summary" data-bind="internetSummary">Connected. Every feature is available.</p>
@@ -134,7 +134,7 @@
         </div>
 
         <div class="demo-split">
-          <figure class="house-figure">
+          <figure class="house-figure" data-reveal>
             <svg class="house" id="house" viewBox="0 0 720 470" role="group" aria-labelledby="house-title house-desc">
               <title id="house-title">Cutaway illustration of a smart home</title>
               <desc id="house-desc">A cross-section of a single-storey home at night with four areas: entrance, hallway, living room and bedroom. A local automation hub sits in a hallway cupboard and connects to the lights, fan, door lock, hall screen and voice speaker over the local network. An internet cable runs underground from a street pole to the hub. The devices you can operate here are also available on the wall panel next to the drawing.</desc>
@@ -363,7 +363,7 @@
           </figure>
 
           <!-- WALL PANEL: the "hall screen". Local controls work with or without internet. -->
-          <div class="panel-device">
+          <div class="panel-device" data-reveal style="--i:2">
             <section class="console" id="hall-screen" tabindex="-1" aria-labelledby="console-title">
               <header class="console-bar">
                 <div>
@@ -450,7 +450,7 @@
 
         <p class="sr-only" aria-live="polite" id="demo-announcer"></p>
 
-        <div class="demo-notes">
+        <div class="demo-notes" data-reveal="group">
           <p><strong>Your local automation runs inside your property.</strong> Internet is only needed for features that connect you to the system from outside.</p>
           <p class="power-note"><strong>Internet outage is different from a power outage.</strong> Your local automation needs electricity to operate. Backup power can help keep selected devices running during power cuts.</p>
           <p class="demo-disclaimer" id="voice-note">This is an interactive preview: no real devices are connected, and the voice assistant is not linked to Alexa, Google Assistant or any other voice service.</p>
@@ -461,7 +461,7 @@
     <!-- ============ 02 PROBLEMS WE SOLVE ============ -->
     <section class="section problems" id="services" aria-labelledby="problems-title">
       <div class="container">
-        <header class="section-head section-head-split">
+        <header data-reveal class="section-head section-head-split">
           <div>
             <p class="label"><span class="label-num">02</span> Problems we solve</p>
             <h2 id="problems-title">Everyday problems, handled quietly in the background.</h2>
@@ -469,7 +469,7 @@
           <p class="section-intro">Practical automation for short-let apartments, offices and homes, designed around how your property is actually used.</p>
         </header>
 
-        <ol class="problem-list">
+        <ol class="problem-list" data-reveal="group">
           <li class="problem">
             <span class="problem-num" aria-hidden="true">01</span>
             <h3>Lost keys</h3>
@@ -492,7 +492,7 @@
       </div>
 
       <div class="problem-key">
-        <div class="container problem-key-inner">
+        <div class="container problem-key-inner" data-reveal="group">
           <span class="problem-num" aria-hidden="true">04</span>
           <div>
             <p class="problem-flag">The core of how we work</p>
@@ -507,14 +507,14 @@
 
       <div class="container">
         <div class="photo-pair">
-          <img class="photo" src="img/photos/office-interior-1400.webp"
+          <div class="frame" data-reveal="frame"><img class="photo" data-parallax="26" src="img/photos/office-interior-1400.webp"
                srcset="img/photos/office-interior-700.webp 700w, img/photos/office-interior-1400.webp 1400w"
                sizes="(min-width: 900px) 62vw, 100vw" width="1400" height="934" loading="lazy" decoding="async"
-               alt="A small, warm office with wooden shelving, desks, monitors and a wall-mounted air conditioner.">
-          <img class="photo" src="img/photos/door-access-1400.webp"
+               alt="A small, warm office with wooden shelving, desks, monitors and a wall-mounted air conditioner."></div>
+          <div class="frame" data-reveal="frame"><img class="photo" data-parallax="26" src="img/photos/door-access-1400.webp"
                srcset="img/photos/door-access-700.webp 700w, img/photos/door-access-1400.webp 1400w"
                sizes="(min-width: 900px) 34vw, 100vw" width="1400" height="934" loading="lazy" decoding="async"
-               alt="A wooden door with a black handle beside a small wall-mounted keypad.">
+               alt="A wooden door with a black handle beside a small wall-mounted keypad."></div>
         </div>
       </div>
     </section>
@@ -522,7 +522,7 @@
     <!-- ============ 03 PACKAGES ============ -->
     <section class="section section-shea" id="packages" aria-labelledby="packages-title">
       <div class="container">
-        <header class="section-head section-head-split">
+        <header data-reveal class="section-head section-head-split">
           <div>
             <p class="label"><span class="label-num">03</span> Automation packages</p>
             <h2 id="packages-title">Four starting points, each tailored after a survey.</h2>
@@ -535,11 +535,11 @@
         EDITING PACKAGES: each package is plain HTML. Add or remove <li> items freely.
       -->
       <article class="package-featured" aria-labelledby="pkg-shortlet">
-        <img class="featured-photo photo" src="img/photos/shortlet-living-1200.webp"
+        <div class="featured-frame frame" data-reveal="frame"><img class="featured-photo photo" data-parallax="30" src="img/photos/shortlet-living-1200.webp"
              srcset="img/photos/shortlet-living-640.webp 640w, img/photos/shortlet-living-1200.webp 1200w"
              sizes="(min-width: 900px) 46vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async"
-             alt="A furnished apartment living room with an olive sofa, floor lamp, wall-mounted air conditioner and dining table.">
-        <div class="featured-body">
+             alt="A furnished apartment living room with an olive sofa, floor lamp, wall-mounted air conditioner and dining table."></div>
+        <div class="featured-body" data-reveal="group">
           <p class="label"><span class="label-num">01</span> For Airbnb and short-let apartment owners</p>
           <h3 id="pkg-shortlet">Short-let Automation</h3>
           <p class="featured-desc">Easier guest check-ins, fewer trips to the property and better control of energy between stays.</p>
@@ -557,7 +557,7 @@
       </article>
 
       <div class="container">
-        <ul class="package-list">
+        <ul class="package-list" data-reveal="group">
           <li class="package">
             <p class="label"><span class="label-num">02</span> Small offices and commercial spaces</p>
             <h3>Office Automation</h3>
@@ -610,14 +610,14 @@
     <!-- ============ 04 HOW IT WORKS ============ -->
     <section class="section" id="how-it-works" aria-labelledby="steps-title">
       <div class="container">
-        <header class="section-head section-head-split">
+        <header data-reveal class="section-head section-head-split">
           <div>
             <p class="label"><span class="label-num">04</span> How it works</p>
             <h2 id="steps-title">From first visit to ongoing care.</h2>
           </div>
           <p class="section-intro">Six clear stages, so you always know what happens next and what you are paying for.</p>
         </header>
-        <ol class="timeline">
+        <ol class="timeline" data-reveal="group">
           <li class="step"><span class="step-num">01</span><h3>Survey</h3><p>We visit to understand the property, the wiring and what you need.</p></li>
           <li class="step"><span class="step-num">02</span><h3>Quote</h3><p>You receive a proposed solution and the installation cost.</p></li>
           <li class="step"><span class="step-num">03</span><h3>Deposit</h3><p>A deposit confirms the project and schedules the work.</p></li>
@@ -631,7 +631,7 @@
     <!-- ============ 05 WHAT WORKS OFFLINE ============ -->
     <section class="section section-shea" id="offline" aria-labelledby="offline-title">
       <div class="container">
-        <header class="section-head section-head-split">
+        <header data-reveal class="section-head section-head-split">
           <div>
             <p class="label"><span class="label-num">05</span> What works offline?</p>
             <h2 id="offline-title">An honest answer, feature by feature.</h2>
@@ -639,7 +639,7 @@
           <p class="section-intro">Your system keeps running locally without an internet connection. Features that rely on cloud services pause until connectivity returns.</p>
         </header>
 
-        <div class="table-wrap">
+        <div class="table-wrap" data-reveal>
           <table class="spec-table">
             <caption class="sr-only">Which features work with internet on and with internet off</caption>
             <thead>
@@ -663,7 +663,7 @@
           </table>
         </div>
 
-        <div class="offline-notes">
+        <div class="offline-notes" data-reveal="group">
           <p>This table describes how we design systems, not a guarantee for every smart device. Actual behaviour depends on device compatibility, hub configuration, power supply and network design. We only describe a third-party device as working offline once its local capabilities have been checked.</p>
           <p>All of the above needs electricity. During a power cut, only devices on backup power, or with their own batteries, keep running.</p>
         </div>
@@ -672,14 +672,14 @@
 
     <!-- ============ 06 CARE PLAN ============ -->
     <section class="section care" id="care-plan" aria-labelledby="care-title">
-      <div class="care-band">
-        <img class="photo" src="img/photos/network-patch-panel-1400.webp"
+      <div class="care-band frame" data-reveal="frame">
+        <img class="photo" data-parallax="24" src="img/photos/network-patch-panel-1400.webp"
              srcset="img/photos/network-patch-panel-700.webp 700w, img/photos/network-patch-panel-1400.webp 1400w"
              sizes="100vw" width="1400" height="938" loading="lazy" decoding="async"
              alt="Close-up of neatly patched network cables in a rack-mounted switch.">
       </div>
       <div class="container care-inner">
-        <div class="care-head">
+        <div class="care-head" data-reveal="group">
           <p class="label"><span class="label-num">06</span> Care plan</p>
           <h2 id="care-title">Support after the installation.</h2>
           <p class="section-intro">Automation should keep getting more useful after we leave. A care plan gives you someone to call when routines need changing or something stops behaving.</p>
@@ -687,7 +687,7 @@
           <a class="btn btn-primary" href="#contact" data-package="Care plan" data-property="">Ask about the care plan</a>
         </div>
 
-        <dl class="service-list">
+        <dl class="service-list" data-reveal="group">
           <div><dt><span class="svc-num">01</span>System health checks</dt><dd>Check that the hub, devices and routines are running as expected.</dd></div>
           <div><dt><span class="svc-num">02</span>Automation adjustments</dt><dd>Change schedules and routines as your use of the property changes.</dd></div>
           <div><dt><span class="svc-num">03</span>Troubleshooting</dt><dd>Find out why a device or routine is not behaving.</dd></div>
@@ -701,12 +701,12 @@
     <!-- ============ 07 FAQ ============ -->
     <section class="section section-shea" id="faq" aria-labelledby="faq-title">
       <div class="container faq-wrap">
-        <header class="faq-head">
+        <header class="faq-head" data-reveal>
           <p class="label"><span class="label-num">07</span> Questions</p>
           <h2 id="faq-title">Frequently asked questions</h2>
           <p class="section-intro">Straight answers about internet outages, power cuts, wiring and privacy. If yours isn’t here, <a href="#contact">ask us directly</a>.</p>
         </header>
-        <div class="accordion">
+        <div class="accordion" data-reveal>
           <div class="acc-item">
             <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Will the system work when the internet goes off?</button></h3>
             <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
@@ -769,7 +769,7 @@
     <!-- ============ 08 CONTACT ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <header class="section-head section-head-split">
+        <header data-reveal class="section-head section-head-split">
           <div>
             <p class="label"><span class="label-num">08</span> Consultation</p>
             <h2 id="contact-title">Book a consultation</h2>
@@ -779,11 +779,11 @@
 
         <div class="contact-grid">
           <aside class="contact-panel" aria-label="Contact details">
-            <img class="contact-photo photo" src="img/photos/wall-control-panel-1400.webp"
+            <div class="frame" data-reveal="frame"><img class="contact-photo photo" data-parallax="18" src="img/photos/wall-control-panel-1400.webp"
                  srcset="img/photos/wall-control-panel-700.webp 700w, img/photos/wall-control-panel-1400.webp 1400w"
                  sizes="(min-width: 1024px) 40vw, 100vw" width="1400" height="934" loading="lazy" decoding="async"
-                 alt="Two dark glass wall control panels mounted on light timber.">
-            <div class="contact-panel-body">
+                 alt="Two dark glass wall control panels mounted on light timber."></div>
+            <div class="contact-panel-body" data-reveal="group">
               <h3>What happens next</h3>
               <ol class="next-steps">
                 <li>We contact you to understand the property.</li>
@@ -803,7 +803,7 @@
             </div>
           </aside>
 
-          <div class="contact-form-wrap">
+          <div class="contact-form-wrap" data-reveal>
             <h3 class="form-title">Enquiry details</h3>
             <form class="enquiry-form" id="enquiry-form" novalidate aria-describedby="form-intro">
             <p class="form-intro" id="form-intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>

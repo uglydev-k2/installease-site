@@ -542,7 +542,61 @@
   }
 
   /* ---------------------------------------------------------
-     7. INIT
+     7. SCROLL MOTION: reveals and a slow photo drift.
+     Off entirely for reduced-motion users or browsers without IntersectionObserver,
+     and content is only hidden once the .motion class is set, so nothing can get stuck invisible.
+     --------------------------------------------------------- */
+  function initMotion() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches || !('IntersectionObserver' in window)) return;
+    const root = document.documentElement;
+
+    // Stagger the children of each reveal group.
+    $$('[data-reveal="group"]').forEach((group) => {
+      Array.from(group.children).forEach((child, i) => child.style.setProperty('--i', String(i)));
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    $$('[data-reveal]').forEach((el) => io.observe(el));
+    root.classList.add('motion');
+
+    // Parallax: each photo drifts within its frame as the frame crosses the viewport.
+    const layers = $$('[data-parallax]');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      layers.forEach((img) => {
+        const frame = img.parentElement.getBoundingClientRect();
+        if (frame.bottom < -50 || frame.top > vh + 50) return;
+        // -1 when the frame's centre is at the bottom of the viewport, +1 at the top
+        const progress = ((vh / 2) - (frame.top + frame.height / 2)) / ((vh + frame.height) / 2);
+        const shift = Math.max(-1, Math.min(1, progress)) * parseFloat(img.dataset.parallax);
+        img.style.setProperty('--py', `${shift.toFixed(1)}px`);
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+
+    // If the visitor switches reduced motion on mid-visit, show everything and stop.
+    reduce.addEventListener?.('change', (e) => {
+      if (!e.matches) return;
+      root.classList.remove('motion');
+      window.removeEventListener('scroll', queue);
+      layers.forEach((img) => img.style.removeProperty('--py'));
+    });
+  }
+
+  /* ---------------------------------------------------------
+     8. INIT
      --------------------------------------------------------- */
   function init() {
     const year = $('#year');
@@ -553,6 +607,7 @@
     initContactDetails();
     initAccordion();
     initForm();
+    initMotion();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

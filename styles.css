@@ -5,7 +5,7 @@
    6. Buttons & links   7. Header/nav   8. Hero   9. Demo section & wall panel
    9b. House SVG   10. Problems   11. Packages   12. Timeline
    13. Offline table   14. Care plan   15. FAQ   16. Contact & form
-   17. Footer   18. Motion preferences
+   17. Footer   17b. Scroll motion   18. Motion preferences
    Colour rules: olive = interaction; amber = active device states and warm light only.
    ========================================================= */
 
@@ -534,12 +534,13 @@ h4 { margin: 0; }
 @media (min-width: 900px) { .problem-key-inner { grid-template-columns: 7rem minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--s-6); align-items: end; } }
 
 .photo-pair { display: grid; gap: 10px; }
+.frame { overflow: hidden; }
 .photo-pair img { width: 100%; aspect-ratio: 4 / 3; }
-.photo-pair img + img { aspect-ratio: 16 / 9; }
+.photo-pair .frame + .frame img { aspect-ratio: 16 / 9; }
 @media (min-width: 900px) {
   .photo-pair { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 14px; align-items: end; }
   .photo-pair img { aspect-ratio: auto; height: clamp(320px, 34vw, 520px); }
-  .photo-pair img + img { aspect-ratio: auto; height: clamp(240px, 24vw, 380px); }
+  .photo-pair .frame + .frame img { aspect-ratio: auto; height: clamp(240px, 24vw, 380px); }
 }
 
 /* ---------- 11. Packages: full-bleed featured band, then three plain columns ---------- */
@@ -550,6 +551,7 @@ h4 { margin: 0; }
 .featured-desc { font-size: var(--fs-lede); color: var(--earth-grey); max-width: 42ch; }
 @media (min-width: 900px) {
   .package-featured { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); min-height: 620px; }
+  .featured-frame { height: 100%; }
   .featured-photo { height: 100%; aspect-ratio: auto; }
   .featured-body { justify-content: center; padding: var(--s-8) var(--edge) var(--s-8) clamp(2.5rem, 1rem + 4vw, 6rem); }
 }
@@ -737,6 +739,49 @@ h4 { margin: 0; }
 .footer-bottom p { margin: 0; }
 .credits { color: #9A9086; max-width: 90ch; }
 @media (min-width: 1024px) { .footer-bottom { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-6); } .credits { text-align: right; justify-self: end; } }
+
+/* ---------- 17b. Scroll motion ----------
+   Only active when script.js has set .motion (which it never does under reduced motion).
+   Content rises into place as it enters; photos open with an upward wipe and drift slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(0.16, 0.84, 0.3, 1); --stagger: 110ms; }
+
+  .motion [data-reveal]:not([data-reveal="group"]):not([data-reveal="frame"]),
+  .motion [data-reveal="group"] > * {
+    opacity: 0; transform: translate3d(0, 32px, 0);
+    transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out);
+  }
+  .motion [data-reveal].is-in:not([data-reveal="group"]):not([data-reveal="frame"]),
+  .motion [data-reveal="group"].is-in > * {
+    opacity: 1; transform: none;
+    transition: opacity 0.9s var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+                transform 1.1s var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+                background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  /* Photos: an upward wipe, with the image settling from a slight zoom */
+  /* (The wipe sits on the image, not the frame, so the frame stays visible to the observer.) */
+  .motion [data-reveal="frame"] img { clip-path: inset(100% 0 0 0); scale: 1.12; transition: clip-path 1.3s var(--ease-out), scale 1.8s var(--ease-out); }
+  .motion [data-reveal="frame"].is-in img { clip-path: inset(0 0 0 0); scale: 1; }
+  /* Slow drift, driven by --py from script.js; the 1.1 scale keeps the frame edges covered */
+  .motion [data-parallax] { transform: translate3d(0, var(--py, 0px), 0) scale(1.1); will-change: transform; }
+
+  /* Hero photo settles in on load */
+  .motion .hero-photo { animation: hero-settle 2.2s var(--ease-out) both; }
+  @keyframes hero-settle { from { scale: 1.08; opacity: 0.35; } to { scale: 1; opacity: 1; } }
+
+  /* Section label rules draw in */
+  .motion [data-reveal] .label-num::after { width: 0; transition: width 0.9s var(--ease-out) 0.3s; }
+  .motion [data-reveal].is-in .label-num::after { width: 28px; }
+
+  /* Timeline: the rule draws across and each stage marker fills in turn */
+  .motion .timeline::before { transform: scaleX(0); transform-origin: left center; transition: transform 1.6s var(--ease-out) 0.15s; }
+  .motion .timeline.is-in::before { transform: scaleX(1); }
+  .motion .timeline .step::after { transform: scaleY(0); transform-origin: top center; transition: transform 0.8s var(--ease-out) calc(var(--i, 0) * var(--stagger) + 0.3s); }
+  .motion .timeline.is-in .step::after { transform: scaleY(1); }
+  .motion .timeline .step::before { transition: background-color 0.4s ease calc(var(--i, 0) * 180ms + 0.4s); }
+  .motion .timeline.is-in .step::before { background: var(--laterite); }
+}
 
 /* ---------- 18. Motion preferences ---------- */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
