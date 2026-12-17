@@ -10,8 +10,6 @@ No build step, no framework, no external requests.
 | `script.js` → `CONFIG` | All contact details are set; edit here if they change |
 | `index.html` | Dashed "[… to be confirmed]" tags: care plan terms, warranty, data/access policy, business registration |
 | `index.html` → Packages | Feature lists; remove `<span class="confirm">To confirm</span>` once a feature is confirmed |
-| `img/favicon.svg` | Placeholder mark: replace with the real logo |
-| `img/og-image.jpg` | Add a 1200×630 share image, then uncomment the `og:image` tag |
 
 Until the WhatsApp number is set, the WhatsApp button shows a setup note instead of opening a broken link.
 
@@ -35,3 +33,7 @@ https://uglydev-k2.github.io/installease-site/
 2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, choose `main` and `/ (root)`, then Save.
 3. The site appears at `https://<username>.github.io/<repository>/` after a minute or two. All paths are relative, so it works in a sub-folder.
 4. Update the canonical and `og:url` tags to the final address.
+
+## Logo
+
+The Hub House logo is in `img/favicon.svg` (mark) and inline in the header and footer. The full brand kit (SVG + PNG files) lives in the separate `installease-brand/logo/` folder.

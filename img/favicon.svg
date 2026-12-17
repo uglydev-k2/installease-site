@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Favicon placeholder: replace with the company's own mark when available. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>InstallEase</title>
+  <!-- InstallEase "Hub House" mark. Colours: charcoal #1F1B17, ivory #F5EFE4, amber #E8A33D -->
   <rect width="64" height="64" fill="#1F1B17"/>
-  <path d="M12 30 32 14l20 16v22H12z" fill="none" stroke="#F5EFE4" stroke-width="4" stroke-linejoin="miter"/>
-  <circle cx="32" cy="38" r="6" fill="#E8A33D"/>
+  <rect x="9" y="15" width="46" height="6" fill="#F5EFE4"/>
+  <rect x="9" y="11" width="4" height="4" fill="#F5EFE4"/>
+  <rect x="51" y="11" width="4" height="4" fill="#F5EFE4"/>
+  <path d="M15 21v29h34V21" fill="none" stroke="#F5EFE4" stroke-width="4"/>
+  <circle cx="32" cy="38" r="5" fill="#E8A33D"/>
+  <path d="M24.5 31.5a10.5 10.5 0 0 0 0 13M39.5 31.5a10.5 10.5 0 0 1 0 13" fill="none" stroke="#E8A33D" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

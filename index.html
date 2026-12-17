@@ -21,12 +21,16 @@
   <meta property="og:description" content="Local-first home and office automation in Tema, Ghana. Lights, fans and locks keep responding when the Wi-Fi drops.">
   <meta property="og:url" content="https://uglydev-k2.github.io/installease-site/">
   <meta property="og:locale" content="en_GH">
-  <!-- og:image placeholder: add a 1200×630 JPG/PNG at img/og-image.jpg, then uncomment. -->
-  <!-- <meta property="og:image" content="https://uglydev-k2.github.io/installease-site/img/og-image.jpg"> -->
+  <meta property="og:image" content="https://uglydev-k2.github.io/installease-site/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InstallEase: Your home keeps working when the internet goes off. Home and office automation, Tema and Accra.">
+  <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#1F1B17">
-  <!-- Favicon placeholder -->
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
   <link rel="preload" href="fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/atkinson-next-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,11 +46,16 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#top" aria-label="InstallEase, back to top">
-        <svg class="wordmark-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false">
-          <path d="M12 30 32 14l20 16v22H12z" fill="none" stroke="currentColor" stroke-width="5"/>
-          <circle cx="32" cy="38" r="6" fill="#E8A33D"/>
+        <svg class="wordmark-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" fill="#1F1B17"/>
+          <rect x="9" y="15" width="46" height="6" fill="#F5EFE4"/>
+          <rect x="9" y="11" width="4" height="4" fill="#F5EFE4"/>
+          <rect x="51" y="11" width="4" height="4" fill="#F5EFE4"/>
+          <path d="M15 21v29h34V21" fill="none" stroke="#F5EFE4" stroke-width="4"/>
+          <circle cx="32" cy="38" r="5" fill="#E8A33D"/>
+          <path d="M24.5 31.5a10.5 10.5 0 0 0 0 13M39.5 31.5a10.5 10.5 0 0 1 0 13" fill="none" stroke="#E8A33D" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
-        <span class="ph" data-config="companyName">InstallEase</span>
+        <span class="wordmark-text">Install<span class="wordmark-ease">Ease</span></span>
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
@@ -771,7 +780,15 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-brand"><span class="ph" data-config="companyName">InstallEase</span></p>
+        <p class="footer-brand"><svg class="wordmark-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" fill="#2B2723"/>
+          <rect x="9" y="15" width="46" height="6" fill="#F5EFE4"/>
+          <rect x="9" y="11" width="4" height="4" fill="#F5EFE4"/>
+          <rect x="51" y="11" width="4" height="4" fill="#F5EFE4"/>
+          <path d="M15 21v29h34V21" fill="none" stroke="#F5EFE4" stroke-width="4"/>
+          <circle cx="32" cy="38" r="5" fill="#E8A33D"/>
+          <path d="M24.5 31.5a10.5 10.5 0 0 0 0 13M39.5 31.5a10.5 10.5 0 0 1 0 13" fill="none" stroke="#E8A33D" stroke-width="2.5" stroke-linecap="round"/>
+        </svg><span>Install<span class="wordmark-ease">Ease</span></span></p>
         <p>Home and office automation that keeps working when the internet goes off. Based in Community 25, <span class="ph" data-config="city">Tema</span>, Ghana. Serving Tema and Accra.</p>
       </div>
       <nav aria-label="Footer">
