@@ -212,6 +212,7 @@
 
     // SVG classes
     house.classList.toggle('is-offline', !internet);
+    demo.classList.toggle('is-offline', !internet);
     house.classList.toggle('living-on', devices.livingLight);
     house.classList.toggle('bedroom-on', devices.bedroomLight);
     house.classList.toggle('fan-on', devices.fan);
@@ -445,7 +446,7 @@
   }
 
   /* ---------------------------------------------------------
-     6. ENQUIRY FORM: front-end validation only, nothing is sent
+     6. ENQUIRY FORM: validation, then the visitor sends it via WhatsApp or email
      --------------------------------------------------------- */
   const normalisePhone = (v) => v.replace(/[\s\-().]/g, '');
   // Ghana: 0 + 9 digits (e.g. 024..., 055..., 030...) or +233/233 + 9 digits without the leading 0.
@@ -489,7 +490,9 @@
     });
 
     form.addEventListener('submit', (event) => {
-      event.preventDefault(); // Concept form: nothing is transmitted or stored.
+      // The site itself stores and transmits nothing: the visitor sends the
+      // prepared enquiry from their own WhatsApp or email app.
+      event.preventDefault();
       success.hidden = true;
       const results = fields.map(validateField);
       const firstInvalid = fields[results.indexOf(false)];
@@ -497,14 +500,45 @@
         firstInvalid.focus();
         return;
       }
-      form.reset();
-      enquiry.pkg = '';
-      enquiry.autoText = '';
-      $('#package-chip').hidden = true;
-      updateWhatsApp();
+      const text = enquiryText(form);
+      const wa = $('#send-whatsapp');
+      const number = String(CONFIG.whatsappNumber).replace(/\D/g, '');
+      if (isSet(CONFIG.whatsappNumber) && /^\d{10,15}$/.test(number)) {
+        wa.href = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+        wa.target = '_blank';
+        wa.rel = 'noopener';
+        wa.hidden = false;
+      } else {
+        wa.hidden = true;
+      }
+      const mail = $('#send-email');
+      if (isSet(CONFIG.email)) {
+        const subject = `Survey enquiry: ${form.elements.name.value.trim()}`;
+        mail.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+        mail.hidden = false;
+      } else {
+        mail.hidden = true;
+      }
       success.hidden = false;
       success.focus();
     });
+  }
+
+  /* Plain-text summary of the enquiry, used for WhatsApp and email. */
+  function enquiryText(form) {
+    const el = form.elements;
+    const property = el.property.options[el.property.selectedIndex].text;
+    const lines = [
+      `Hello ${isSet(CONFIG.companyName) ? CONFIG.companyName : 'there'}, I would like to book a survey.`,
+      '',
+      `Name: ${el.name.value.trim()}`,
+      `Phone: ${el.phone.value.trim()}`
+    ];
+    if (el.email.value.trim()) lines.push(`Email: ${el.email.value.trim()}`);
+    lines.push(`Property: ${property}`, `Location: ${el.location.value.trim()}`);
+    if (enquiry.pkg) lines.push(`Package: ${enquiry.pkg}`);
+    lines.push('', el.message.value.trim());
+    return lines.join('\n');
   }
 
   /* ---------------------------------------------------------

@@ -3,15 +3,20 @@
 Static site: `index.html`, `styles.css`, `script.js`, plus `fonts/` (self-hosted, SIL OFL 1.1) and `img/`.
 No build step, no framework, no external requests.
 
-## Replace these placeholders before launch
+## Business details still to add
+
+The page shows no placeholder text to visitors. These are worth adding when you have them:
 
 | Where | What |
 |---|---|
-| `script.js` → `CONFIG` | All contact details are set; edit here if they change |
-| `index.html` | Dashed "[… to be confirmed]" tags: care plan terms, warranty, data/access policy, business registration |
-| `index.html` → Packages | Feature lists; remove `<span class="confirm">To confirm</span>` once a feature is confirmed |
+| `script.js` → `CONFIG` | Contact details (all set; edit here if they change) |
+| `index.html` → Care plan | Currently says pricing, response times and visit frequency are agreed after installation. Add real terms if you want them public |
+| `index.html` → FAQ | Warranty answer says terms come in writing with the quote; data/access answer is general |
+| `index.html` → footer | Business registration details (an HTML comment marks the spot) |
 
-Until the WhatsApp number is set, the WhatsApp button shows a setup note instead of opening a broken link.
+## Enquiry form
+
+The form checks the details, then offers **Send on WhatsApp** or **Send by email** with the enquiry written out. Nothing is stored or sent by the website itself; the visitor sends it from their own app.
 
 ## View locally
 
@@ -40,9 +45,9 @@ The Hub House logo is in `img/favicon.svg` (mark) and inline in the header and f
 
 ## Photography
 
-The photos in `img/photos/` are free Unsplash images (Unsplash License), used to illustrate the kind of spaces InstallEase works in. **They are not InstallEase installations.** The page labels them "Illustrative image" and credits the photographers in the footer: @elite_prop19 (hero house), @prydumanodesign (short-let living room), @___atmos (office), @kirill2020 (network patch panel), @alextyson195 (door and keypad) and @huumsauna (wall control panels).
+The photos in `img/photos/` are free Unsplash images (Unsplash License), used to illustrate the kind of spaces InstallEase works in. **They are not InstallEase installations.** The footer credits the photographers and says the images are illustrative: @elite_prop19 (hero house), @prydumanodesign (short-let living room), @___atmos (office), @kirill2020 (network patch panel), @alextyson195 (door and keypad) and @huumsauna (wall control panels).
 
-Replace them with photos of your own completed work once you have them. Keep the same file names and sizes (WebP, about 1400 px wide plus a half-size copy) or update the `srcset` in `index.html`, and remove the "Illustrative image" captions and footer credit when every photo is your own.
+Replace them with photos of your own completed work once you have them. Keep the same file names and sizes (WebP, about 1400 px wide plus a half-size copy) or update the `srcset` in `index.html`, and remove the footer credit when every photo is your own.
 
 ## Fonts
 
