@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    BUSINESS PLACEHOLDERS
+    Site address (canonical, og:url) is set below; update it if you move to a custom domain.
+    Contact details (WhatsApp, phone, email, service area) are set in the CONFIG object at the top of script.js.
+  -->
+  <title>InstallEase | Smart home &amp; office automation that works offline | Tema, Ghana</title>
+  <meta name="description" content="InstallEase installs home and office automation across Tema and Accra, Ghana, that keeps working when the internet goes off. Smart lighting, fans, door access and local control for short-let apartments, offices and homes.">
+
+  <!-- Canonical URL: update if the site moves to a custom domain. -->
+  <link rel="canonical" href="https://uglydev-k2.github.io/installease-site/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="InstallEase | Your home keeps working when the internet goes off">
+  <meta property="og:description" content="Local-first home and office automation in Tema, Ghana. Lights, fans and locks keep responding when the Wi-Fi drops.">
+  <meta property="og:url" content="https://uglydev-k2.github.io/installease-site/">
+  <meta property="og:locale" content="en_GH">
+  <!-- og:image placeholder: add a 1200×630 JPG/PNG at img/og-image.jpg, then uncomment. -->
+  <!-- <meta property="og:image" content="https://uglydev-k2.github.io/installease-site/img/og-image.jpg"> -->
+
+  <meta name="theme-color" content="#1F1B17">
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-next-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Marks JS as available so the mobile menu can collapse without hiding links from non-JS visitors. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="InstallEase, back to top">
+        <svg class="wordmark-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M12 30 32 14l20 16v22H12z" fill="none" stroke="currentColor" stroke-width="5"/>
+          <circle cx="32" cy="38" r="6" fill="#E8A33D"/>
+        </svg>
+        <span class="ph" data-config="companyName">InstallEase</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary nav-cta" href="#contact" data-cta="survey">Book a survey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 01 HERO + INTERACTIVE HOUSE ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Home &amp; office automation · <span class="ph" data-config="city">Tema</span>, Ghana</p>
+          <h1 id="hero-title">Your home keeps working when the internet goes off.</h1>
+          <p class="hero-lede">
+            Lights, fans, door locks and your hall control screen run from a small hub inside your property,
+            so they keep responding when the Wi-Fi drops. We design and install local-first automation
+            for short-let apartments, offices and homes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-cta="survey">Book a survey</a>
+            <a class="btn btn-secondary" href="#demo" data-cta="explore">Explore the system</a>
+          </div>
+          <p class="hero-hint">Try it: switch the internet off in the house and see what keeps working.</p>
+        </div>
+
+        <!-- Interactive demonstration -->
+        <div class="demo" id="demo" tabindex="-1" aria-labelledby="demo-title">
+          <h2 class="sr-only" id="demo-title">Interactive demonstration: what keeps working without internet</h2>
+
+          <div class="demo-topbar">
+            <button class="net-switch" id="internet-switch" type="button" role="switch" aria-checked="true" data-action="internet">
+              <span class="net-switch-label">Internet</span>
+              <span class="net-switch-track" aria-hidden="true"><span class="net-switch-thumb"></span></span>
+              <span class="net-switch-state" data-bind="internetState">ON</span>
+            </button>
+            <p class="net-status" data-bind="internetSummary">Connected. Every feature is available.</p>
+          </div>
+
+          <figure class="house-figure">
+            <svg class="house" id="house" viewBox="0 0 720 470" role="group" aria-labelledby="house-title house-desc">
+              <title id="house-title">Cutaway illustration of a smart home</title>
+              <desc id="house-desc">A cross-section of a single-storey home at night with four areas: entrance, hallway, living room and bedroom. A local automation hub sits in a hallway cupboard and connects to the lights, fan, door lock, hall screen and voice speaker over the local network. An internet cable runs underground from a street pole to the hub. The devices you can operate here are also available as buttons on the hall screen panel below the drawing.</desc>
+
+              <defs>
+                <pattern id="breeze" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="20" fill="#E9DFCC"/>
+                  <path d="M10 3 17 10 10 17 3 10Z" fill="#2B2723"/>
+                </pattern>
+                <radialGradient id="lamp-glow" cx="50%" cy="22%" r="75%">
+                  <stop offset="0" stop-color="#E8A33D" stop-opacity=".55"/>
+                  <stop offset=".55" stop-color="#E8A33D" stop-opacity=".16"/>
+                  <stop offset="1" stop-color="#E8A33D" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Sky details -->
+              <circle class="moon" cx="650" cy="46" r="13"/>
+
+              <!-- Away-from-home phone (internet-dependent) -->
+              <g class="svg-remote" aria-hidden="true">
+                <path class="remote-link" d="M36 72 C 70 40, 100 44, 124 54"/>
+                <rect class="phone-body" x="124" y="24" width="30" height="54" rx="4"/>
+                <rect class="phone-screen" x="128" y="30" width="22" height="40"/>
+                <text class="svg-label svg-detail" x="162" y="44">AWAY FROM</text>
+                <text class="svg-label svg-detail" x="162" y="58">HOME</text>
+                <g class="remote-off">
+                  <path d="M74 36l14 14M88 36 74 50" class="x-mark"/>
+                </g>
+              </g>
+
+              <!-- Street fibre pole -->
+              <g class="pole" aria-hidden="true">
+                <rect x="30" y="64" width="7" height="356"/>
+                <rect x="18" y="72" width="31" height="5"/>
+                <text class="svg-label" x="44" y="104">INTERNET</text>
+              </g>
+
+              <!-- Ground and underground internet cable -->
+              <rect class="earth" x="0" y="420" width="720" height="50"/>
+              <g class="net-cable" aria-hidden="true">
+                <path class="cable-a" d="M33 420 V446 H62"/>
+                <path class="cable-gap" d="M62 446 H96"/>
+                <path class="cable-b" d="M96 446 H266 V404"/>
+                <g class="cable-break">
+                  <path class="x-mark" d="M72 438l14 14M86 438 72 452"/>
+                  <text class="svg-label svg-warn" x="104" y="462">NO INTERNET</text>
+                </g>
+              </g>
+
+              <!-- Room interiors (back walls) -->
+              <rect class="room" x="104" y="144" width="102" height="260"/>
+              <rect class="room" x="214" y="144" width="104" height="260"/>
+              <rect class="room" x="326" y="144" width="210" height="260"/>
+              <rect class="room" x="544" y="144" width="132" height="260"/>
+
+              <!-- Light glows (toggled by state) -->
+              <rect class="glow glow-living" x="326" y="144" width="210" height="260" fill="url(#lamp-glow)"/>
+              <rect class="glow glow-bedroom" x="544" y="144" width="132" height="260" fill="url(#lamp-glow)"/>
+              <!-- Low, always-on hall glow from the screen -->
+              <rect class="glow-hall" x="214" y="200" width="104" height="120"/>
+
+              <!-- Windows (louvred) -->
+              <g class="window window-living">
+                <rect x="342" y="250" width="46" height="72"/>
+                <path d="M342 262h46M342 274h46M342 286h46M342 298h46M342 310h46"/>
+              </g>
+              <g class="window window-bedroom">
+                <rect x="604" y="212" width="48" height="70"/>
+                <path d="M604 224h48M604 236h48M604 248h48M604 260h48M604 272h48"/>
+              </g>
+
+              <!-- Section-cut structure: slabs, parapets, walls -->
+              <g class="cut" aria-hidden="true">
+                <rect x="56" y="128" width="648" height="16"/>
+                <rect x="56" y="110" width="10" height="18"/>
+                <rect x="694" y="110" width="10" height="18"/>
+                <rect x="70" y="404" width="620" height="16"/>
+                <rect x="206" y="144" width="8" height="140"/>
+                <rect x="318" y="144" width="8" height="140"/>
+                <rect x="536" y="144" width="8" height="140"/>
+                <rect x="676" y="144" width="14" height="260"/>
+              </g>
+              <!-- Breeze-block (claustra) screen wall at the entrance -->
+              <rect class="breeze" x="84" y="144" width="20" height="260" fill="url(#breeze)"/>
+
+              <!-- Furniture -->
+              <g class="furniture" aria-hidden="true">
+                <!-- living sofa -->
+                <rect x="350" y="366" width="118" height="38"/>
+                <rect x="350" y="350" width="118" height="18"/>
+                <rect x="344" y="356" width="10" height="48"/>
+                <rect x="464" y="356" width="10" height="48"/>
+                <!-- shelf -->
+                <rect x="484" y="334" width="46" height="5"/>
+                <rect x="486" y="339" width="4" height="65"/>
+                <rect x="524" y="339" width="4" height="65"/>
+                <!-- plant -->
+                <rect x="332" y="384" width="12" height="20"/>
+                <path d="M338 384c-8-14-4-24 0-30 4 6 8 16 0 30z"/>
+                <!-- bed -->
+                <rect x="566" y="372" width="104" height="32"/>
+                <rect x="560" y="338" width="10" height="66"/>
+                <rect x="574" y="362" width="28" height="12"/>
+                <!-- bedside lamp -->
+                <rect x="548" y="380" width="10" height="24"/>
+                <!-- hall cupboard -->
+                <rect class="cupboard" x="230" y="326" width="72" height="78"/>
+              </g>
+
+              <!-- Local network: hub to devices -->
+              <g class="local-net" aria-hidden="true">
+                <path d="M266 352 V154 M150 154 H612 M153 154 V230 M266 154 V232 M400 154 V170 M480 154 V160 M612 154 V146 M508 154 V300"/>
+                <circle cx="153" cy="154" r="3"/><circle cx="266" cy="154" r="3"/>
+                <circle cx="400" cy="154" r="3"/><circle cx="480" cy="154" r="3"/>
+                <circle cx="508" cy="154" r="3"/><circle cx="612" cy="154" r="3"/>
+              </g>
+
+              <!-- LOCAL AUTOMATION HUB -->
+              <g class="hub" aria-hidden="true">
+                <rect class="hub-body" x="242" y="352" width="48" height="30"/>
+                <circle class="hub-led" cx="254" cy="367" r="4"/>
+                <text class="hub-text" x="262" y="371">HUB</text>
+                <path class="hub-waves" d="M296 360a10 10 0 0 1 0 14M301 355a17 17 0 0 1 0 24"/>
+              </g>
+              <text class="svg-label svg-hub-label" x="266" y="304" text-anchor="middle">LOCAL HUB</text>
+              <text class="svg-label svg-hub-status" x="266" y="318" text-anchor="middle">● RUNNING</text>
+
+              <!-- Room names -->
+              <g class="room-names" aria-hidden="true">
+                <text x="155" y="176" text-anchor="middle">ENTRANCE</text>
+                <text x="266" y="196" text-anchor="middle">HALLWAY</text>
+                <text x="431" y="330" text-anchor="middle">LIVING</text>
+                <text x="610" y="320" text-anchor="middle">BEDROOM</text>
+              </g>
+
+              <!-- ===== Interactive hotspots (keyboard operable, same dispatcher as the panel) ===== -->
+
+              <!-- Front door + smart lock -->
+              <g class="hotspot hs-lock" role="button" tabindex="0" data-action="toggle" data-device="lock" data-source="local" aria-label="Front door lock">
+                <rect class="hit" x="118" y="226" width="72" height="178"/>
+                <rect class="door-frame" x="126" y="272" width="56" height="132"/>
+                <rect class="door-leaf" x="130" y="276" width="48" height="128"/>
+                <path class="door-grooves" d="M142 284v112M154 284v112M166 284v112"/>
+                <rect class="door-gap" x="176" y="276" width="4" height="128"/>
+                <g class="padlock">
+                  <path class="shackle" d="M147 248v-7a7 7 0 0 1 14 0v7"/>
+                  <rect class="lock-body" x="143" y="247" width="22" height="17" rx="1"/>
+                </g>
+                <text class="svg-state" x="154" y="238" text-anchor="middle" data-svg-state="lock">LOCKED</text>
+                <rect class="focus-ring" x="118" y="226" width="72" height="178"/>
+              </g>
+
+              <!-- Hall control screen -->
+              <g class="hotspot hs-screen" role="button" tabindex="0" data-action="focus-screen" aria-label="Hall screen: open the local controls">
+                <rect class="hit" x="236" y="226" width="60" height="50"/>
+                <rect class="screen-bezel" x="244" y="232" width="44" height="34"/>
+                <rect class="screen-face" x="247" y="235" width="38" height="28"/>
+                <rect class="screen-dot" data-screen-dot="livingLight" x="251" y="240" width="7" height="7"/>
+                <rect class="screen-dot" data-screen-dot="bedroomLight" x="262" y="240" width="7" height="7"/>
+                <rect class="screen-dot" data-screen-dot="fan" x="273" y="240" width="7" height="7"/>
+                <rect class="screen-line" x="251" y="252" width="29" height="4"/>
+                <rect class="focus-ring" x="236" y="226" width="60" height="50"/>
+              </g>
+
+              <!-- Ceiling fan (side view, foreshortened) -->
+              <g class="hotspot hs-fan" role="button" tabindex="0" data-action="toggle" data-device="fan" data-source="local" aria-label="Living room fan">
+                <rect class="hit" x="352" y="146" width="96" height="92"/>
+                <rect class="fan-rod" x="398" y="144" width="4" height="30"/>
+                <rect class="fan-motor" x="390" y="172" width="20" height="10" rx="2"/>
+                <g transform="translate(400 182) scale(1 0.3)">
+                  <g class="fan-blades">
+                    <circle r="46" fill="none" stroke="none"/>
+                    <ellipse cx="0" cy="-26" rx="7" ry="22"/>
+                    <ellipse cx="0" cy="-26" rx="7" ry="22" transform="rotate(120)"/>
+                    <ellipse cx="0" cy="-26" rx="7" ry="22" transform="rotate(240)"/>
+                  </g>
+                </g>
+                <path class="fan-air" d="M372 200q6 6 0 12M400 204q6 6 0 12M428 200q6 6 0 12"/>
+                <text class="svg-state" x="400" y="230" text-anchor="middle" data-svg-state="fan">FAN OFF</text>
+                <rect class="focus-ring" x="352" y="146" width="96" height="92"/>
+              </g>
+
+              <!-- Living room pendant light -->
+              <g class="hotspot hs-living" role="button" tabindex="0" data-action="toggle" data-device="livingLight" data-source="local" aria-label="Living room lights">
+                <rect class="hit" x="456" y="146" width="48" height="80"/>
+                <rect class="cord" x="479" y="144" width="2" height="44"/>
+                <path class="shade" d="M466 206 472 188h16l6 18z"/>
+                <circle class="bulb" cx="480" cy="209" r="5"/>
+                <rect class="focus-ring" x="456" y="146" width="48" height="80"/>
+              </g>
+
+              <!-- Bedroom ceiling light + bedside lamp -->
+              <g class="hotspot hs-bedroom" role="button" tabindex="0" data-action="toggle" data-device="bedroomLight" data-source="local" aria-label="Bedroom lights">
+                <rect class="hit" x="584" y="146" width="56" height="44"/>
+                <rect class="ceiling-light" x="596" y="144" width="32" height="6"/>
+                <path class="bulb-band" d="M598 150h28"/>
+                <path class="lamp-shade" d="M546 380l3-12h8l3 12z"/>
+                <rect class="focus-ring" x="584" y="146" width="56" height="44"/>
+              </g>
+
+              <!-- Voice assistant speaker (internet-dependent) -->
+              <g class="hotspot hs-voice" role="button" tabindex="0" data-action="voice" aria-label="Voice assistant speaker">
+                <rect class="hit" x="490" y="296" width="36" height="40"/>
+                <rect class="speaker" x="500" y="312" width="16" height="22" rx="3"/>
+                <rect class="speaker-ring" x="500" y="310" width="16" height="4" rx="2"/>
+                <rect class="focus-ring" x="490" y="296" width="36" height="40"/>
+              </g>
+              <g class="voice-offline" aria-hidden="true">
+                <rect x="412" y="282" width="112" height="18"/>
+                <text x="468" y="295" text-anchor="middle">NEEDS INTERNET</text>
+              </g>
+              <g class="voice-bubble" aria-hidden="true">
+                <rect x="380" y="244" width="142" height="30"/>
+                <path d="M496 274l8 10 2-10z"/>
+                <text x="451" y="264" text-anchor="middle" data-bind="bubbleText">“Lights off”</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="demo-panels">
+            <!-- HALL SCREEN: local controls (work with or without internet) -->
+            <section class="hall-screen" id="hall-screen" tabindex="-1" aria-labelledby="hall-screen-title">
+              <div class="panel-head">
+                <h3 id="hall-screen-title">Hall screen</h3>
+                <span class="tag tag-local">Local</span>
+              </div>
+              <p class="hub-status"><span class="hub-dot" aria-hidden="true"></span><span data-bind="hubStatus">Local hub running · Internet on</span></p>
+
+              <div class="device-grid">
+                <button class="device-btn" type="button" data-action="toggle" data-device="livingLight" data-source="local" aria-pressed="true">
+                  <svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+                  <span class="device-name">Living room lights</span>
+                  <span class="device-state" data-state-for="livingLight">On</span>
+                </button>
+                <button class="device-btn" type="button" data-action="toggle" data-device="bedroomLight" data-source="local" aria-pressed="false">
+                  <svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+                  <span class="device-name">Bedroom lights</span>
+                  <span class="device-state" data-state-for="bedroomLight">Off</span>
+                </button>
+                <button class="device-btn" type="button" data-action="toggle" data-device="fan" data-source="local" aria-pressed="false">
+                  <svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7 2 0 2 3-1 5M14 12c4 0 7 1 7 4 0 2-3 2-5-1M12 14c0 4-1 7-4 7-2 0-2-3 1-5M10 12c-4 0-7-1-7-4 0-2 3-2 5 1"/></svg>
+                  <span class="device-name">Living room fan</span>
+                  <span class="device-state" data-state-for="fan">Off</span>
+                </button>
+                <button class="device-btn" type="button" data-action="toggle" data-device="lock" data-source="local">
+                  <svg class="device-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10"/><path class="icon-shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                  <span class="device-name">Front door</span>
+                  <span class="device-state" data-state-for="lock">Locked</span>
+                </button>
+              </div>
+              <p class="activity"><span class="activity-label">Last action:</span> <span data-bind="activity">None yet. Tap a device.</span></p>
+            </section>
+
+            <!-- INTERNET-DEPENDENT FEATURES -->
+            <section class="cloud-panel" aria-labelledby="cloud-title">
+              <div class="panel-head">
+                <h3 id="cloud-title">Uses the internet</h3>
+              </div>
+
+              <div class="cloud-feature" data-feature="voice">
+                <div class="cloud-feature-head">
+                  <p class="cloud-feature-name">Voice assistant</p>
+                  <span class="tag tag-cloud" id="voice-tag" data-bind="voiceTag">Online</span>
+                </div>
+                <button class="btn btn-cloud" type="button" data-action="voice" aria-describedby="voice-tag voice-note">
+                  <span data-bind="voiceButton">Say “Turn off the living room lights”</span>
+                </button>
+                <p class="cloud-note" id="voice-note">Website demonstration only. It does not connect to Alexa, Google Assistant or any real voice service.</p>
+              </div>
+
+              <div class="cloud-feature" data-feature="remote">
+                <div class="cloud-feature-head">
+                  <p class="cloud-feature-name">Away-from-home control</p>
+                  <span class="tag tag-cloud" id="remote-tag" data-bind="remoteTag">Online</span>
+                </div>
+                <div class="cloud-actions">
+                  <button class="btn btn-cloud" type="button" data-action="remote-lock" aria-describedby="remote-tag">
+                    <span data-bind="remoteLockButton">Unlock the front door</span>
+                  </button>
+                  <button class="btn btn-cloud" type="button" data-action="remote-lights-off" aria-describedby="remote-tag">All lights off</button>
+                </div>
+                <p class="cloud-note">Simulates using the phone app while you are away from the property.</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Screen-reader announcements for demo changes -->
+          <p class="sr-only" aria-live="polite" id="demo-announcer"></p>
+
+          <div class="demo-notes">
+            <p><strong>Your local automation runs inside your property.</strong> Internet is only needed for features that connect you to the system from outside.</p>
+            <p class="power-note"><strong>Internet outage is different from a power outage.</strong> Your local automation needs electricity to operate. Backup power can help keep selected devices running during power cuts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 PROBLEMS WE SOLVE ============ -->
+    <section class="section" id="services" aria-labelledby="problems-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label"><span>01</span> Problems we solve</p>
+          <h2 id="problems-title">Everyday problems, handled quietly in the background.</h2>
+          <p class="section-intro">Practical automation for short-let apartments, offices and homes. Each one is designed around how your property is actually used.</p>
+        </header>
+
+        <ul class="problem-grid">
+          <li class="problem">
+            <svg class="problem-art" viewBox="0 0 80 64" aria-hidden="true" focusable="false">
+              <rect x="6" y="8" width="68" height="4" class="art-line-fill"/>
+              <path d="M22 12v10M54 12v10" class="art-line"/>
+              <circle cx="22" cy="30" r="7" class="art-line"/>
+              <path d="M22 37v20M22 49h6M22 54h4" class="art-line"/>
+              <path d="M48 24h12v14H48z" class="art-line"/>
+              <circle cx="54" cy="31" r="2.5" class="art-amber"/>
+            </svg>
+            <h3>Lost keys</h3>
+            <p>Smart access control lets guests and staff enter with a code or phone instead of a key. That means fewer key handovers and no lock changes after a lost key.</p>
+            <p class="problem-for">Useful for short-let check-ins and shared offices.</p>
+          </li>
+          <li class="problem">
+            <svg class="problem-art" viewBox="0 0 80 64" aria-hidden="true" focusable="false">
+              <rect x="8" y="12" width="46" height="18" class="art-line"/>
+              <path d="M14 24h34M18 36l-3 8M31 36v8M44 36l3 8" class="art-line"/>
+              <circle cx="62" cy="44" r="12" class="art-line"/>
+              <path d="M62 37v7l5 3" class="art-amber-line"/>
+            </svg>
+            <h3>AC left running</h3>
+            <p>Schedules and occupancy-based controls can switch compatible AC units off when a room is empty, which helps manage energy use.</p>
+            <p class="problem-for">Useful between guest stays and after office hours.</p>
+          </li>
+          <li class="problem">
+            <svg class="problem-art" viewBox="0 0 80 64" aria-hidden="true" focusable="false">
+              <path d="M8 30 40 8l32 22v28H8z" class="art-line"/>
+              <rect x="22" y="34" width="14" height="12" class="art-amber"/>
+              <rect x="44" y="34" width="14" height="12" class="art-amber"/>
+              <circle cx="64" cy="14" r="5" class="art-line"/>
+            </svg>
+            <h3>Lights left on overnight</h3>
+            <p>Lighting schedules and simple routines turn lights off at set times. They run on the local hub, so they do not depend on a cloud service.</p>
+            <p class="problem-for">Useful for empty apartments and offices after closing.</p>
+          </li>
+          <li class="problem">
+            <svg class="problem-art" viewBox="0 0 80 64" aria-hidden="true" focusable="false">
+              <rect x="20" y="34" width="40" height="16" class="art-line"/>
+              <circle cx="30" cy="42" r="2.5" class="art-amber"/>
+              <path d="M28 26a17 17 0 0 1 24 0M33 20" class="art-line"/>
+              <path d="M22 18a26 26 0 0 1 36 0" class="art-line art-dash"/>
+              <path d="M60 8l10 10M70 8 60 18" class="art-line"/>
+            </svg>
+            <h3>Smart devices stop working when Wi-Fi fails</h3>
+            <p>Many off-the-shelf smart devices depend on a cloud server and stop responding when the internet drops. We design systems around a local hub so the essentials keep working, and we tell you clearly which features need internet.</p>
+            <p class="problem-for">This is the core of how we work.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 PACKAGES ============ -->
+    <section class="section section-shea" id="packages" aria-labelledby="packages-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label"><span>02</span> Automation packages</p>
+          <h2 id="packages-title">Four starting points, each tailored after a survey.</h2>
+          <p class="section-intro">Every property is different. These packages are proposed starting points. We confirm what is compatible with your wiring, devices and budget before quoting.</p>
+        </header>
+
+        <!--
+          EDITING PACKAGES: each card is plain HTML. Add or remove <li> items freely.
+          Mark any feature that is not yet confirmed with:  <span class="confirm">To confirm</span>
+        -->
+        <ul class="package-grid">
+          <li class="package">
+            <p class="package-num">01</p>
+            <h3>Short-let Automation</h3>
+            <p class="package-for">For Airbnb and short-let apartment owners</p>
+            <p class="package-desc">Easier guest check-ins, fewer trips to the property and better control of energy between stays.</p>
+            <ul class="package-features">
+              <li>Smart door access</li>
+              <li>Automated lighting</li>
+              <li>Smart switches</li>
+              <li>Fan or AC control where compatible</li>
+              <li>Guest-friendly control interface</li>
+              <li>Local automation hub</li>
+              <li>Occupancy sensors (optional) <span class="confirm">To confirm</span></li>
+            </ul>
+            <a class="btn btn-primary package-cta" href="#contact" data-package="Short-let Automation" data-property="short-let">Request a quote</a>
+          </li>
+          <li class="package">
+            <p class="package-num">02</p>
+            <h3>Office Automation</h3>
+            <p class="package-for">For small offices and commercial spaces</p>
+            <p class="package-desc">Lights and cooling that follow working hours and occupancy, with central control for the office manager.</p>
+            <ul class="package-features">
+              <li>Automated lighting</li>
+              <li>Occupancy sensors</li>
+              <li>Smart switches</li>
+              <li>AC scheduling <span class="confirm">To confirm</span></li>
+              <li>Access control <span class="confirm">To confirm</span></li>
+              <li>Centralised control</li>
+              <li>Local automation</li>
+            </ul>
+            <a class="btn btn-primary package-cta" href="#contact" data-package="Office Automation" data-property="office">Request a quote</a>
+          </li>
+          <li class="package">
+            <p class="package-num">03</p>
+            <h3>Home Starter</h3>
+            <p class="package-for">For homeowners starting out</p>
+            <p class="package-desc">A small, sensible first step: lighting you can schedule and control, which you can build on later.</p>
+            <ul class="package-features">
+              <li>Smart lighting</li>
+              <li>Smart switches</li>
+              <li>Basic local automation</li>
+              <li>Mobile control</li>
+              <li>Basic automation routines</li>
+            </ul>
+            <a class="btn btn-primary package-cta" href="#contact" data-package="Home Starter" data-property="residential">Request a quote</a>
+          </li>
+          <li class="package">
+            <p class="package-num">04</p>
+            <h3>Complete Home Automation</h3>
+            <p class="package-for">For homeowners wanting a fuller system</p>
+            <p class="package-desc">Lighting, comfort, access and central control screens working together from one local hub.</p>
+            <ul class="package-features">
+              <li>Lighting automation</li>
+              <li>Smart locks</li>
+              <li>Motion sensors</li>
+              <li>AC and fan control <span class="confirm">To confirm</span></li>
+              <li>Voice integration (needs internet)</li>
+              <li>Centralised control screens</li>
+              <li>Local automation hub</li>
+              <li>Security integrations (optional) <span class="confirm">To confirm</span></li>
+            </ul>
+            <a class="btn btn-primary package-cta" href="#contact" data-package="Complete Home Automation" data-property="residential">Request a quote</a>
+          </li>
+        </ul>
+        <p class="fine-print"><span class="confirm">To confirm</span> marks features that depend on device compatibility or are still being confirmed. Not every device works with every property; we check during the survey.</p>
+      </div>
+    </section>
+
+    <!-- ============ 04 HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works" aria-labelledby="steps-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label"><span>03</span> How it works</p>
+          <h2 id="steps-title">From first visit to ongoing care.</h2>
+        </header>
+        <ol class="steps">
+          <li class="step"><span class="step-num" aria-hidden="true">1</span><h3>Survey</h3><p>We visit to understand the property, the wiring and what you need.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">2</span><h3>Quote</h3><p>You receive a proposed solution and the installation cost.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">3</span><h3>Deposit</h3><p>A deposit confirms the project and schedules the work.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">4</span><h3>Installation</h3><p>We install and configure the compatible devices.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">5</span><h3>Handover</h3><p>We show you the controls and automation routines.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">6</span><h3>Care</h3><p>Ongoing support according to the agreed care plan.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 05 WHAT WORKS OFFLINE ============ -->
+    <section class="section section-shea" id="offline" aria-labelledby="offline-title">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <p class="section-label"><span>04</span> What works offline?</p>
+          <h2 id="offline-title">An honest answer, feature by feature.</h2>
+          <p class="section-intro">Your automation system can continue running locally without an internet connection. Features that rely on cloud services will pause until connectivity returns.</p>
+        </header>
+
+        <div class="table-wrap">
+          <table class="offline-table">
+            <caption class="sr-only">Which features work with internet on and with internet off</caption>
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Internet ON</th><th scope="col">Internet OFF</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Local lighting control</th><td class="yes">Works</td><td class="yes">Works</td></tr>
+              <tr><th scope="row">Local fan control</th><td class="yes">Works</td><td class="yes">Works</td></tr>
+              <tr><th scope="row">Local smart lock control</th><td class="yes">Works</td><td class="yes">Works</td></tr>
+              <tr><th scope="row">Local hall screen</th><td class="yes">Works</td><td class="yes">Works</td></tr>
+              <tr><th scope="row">Scheduled automation</th><td class="yes">Works</td><td class="yes">Works, if locally configured</td></tr>
+              <tr><th scope="row">Local motion routines</th><td class="yes">Works</td><td class="yes">Works, if locally configured</td></tr>
+              <tr><th scope="row">Remote mobile access</th><td class="yes">Works</td><td class="no">Unavailable</td></tr>
+              <tr><th scope="row">Cloud voice assistant</th><td class="yes">Works</td><td class="no">Unavailable</td></tr>
+              <tr><th scope="row">Cloud-dependent notifications</th><td class="yes">Works</td><td class="no">Unavailable</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="note-box" aria-label="Important qualification">
+          <p><strong>Please note:</strong> this table describes how we design systems, not a guarantee for every smart device. Actual behaviour depends on device compatibility, hub configuration, power supply and network design. We only describe a third-party device as working offline once its local capabilities have been checked.</p>
+          <p>All of the above needs electricity. During a power cut, only devices on backup power (or with their own batteries) keep running.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 06 CARE PLAN ============ -->
+    <section class="section" id="care-plan" aria-labelledby="care-title">
+      <div class="container care-grid">
+        <div>
+          <p class="section-label"><span>05</span> Care plan</p>
+          <h2 id="care-title">Support after the installation.</h2>
+          <p class="section-intro">Automation should keep getting more useful after we leave. A care plan gives you someone to call when routines need changing or something stops behaving.</p>
+          <p class="placeholder-terms">
+            <span class="ph-tag">[Care plan pricing: to be confirmed]</span>
+            <span class="ph-tag">[Response times: to be confirmed]</span>
+            <span class="ph-tag">[Visit frequency: to be confirmed]</span>
+          </p>
+          <a class="btn btn-primary" href="#contact" data-package="Care plan" data-property="">Ask about the care plan</a>
+        </div>
+        <ul class="care-list">
+          <li><h3>System health checks</h3><p>Check that the hub, devices and routines are running as expected.</p></li>
+          <li><h3>Automation adjustments</h3><p>Change schedules and routines as your use of the property changes.</p></li>
+          <li><h3>Troubleshooting</h3><p>Find out why a device or routine is not behaving.</p></li>
+          <li><h3>Device configuration help</h3><p>Help with settings, users and access codes.</p></li>
+          <li><h3>Firmware and compatibility guidance</h3><p>Advice before updates or new purchases.</p></li>
+          <li><h3>Adding devices</h3><p>Integrate new compatible devices into your existing system.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 07 FAQ ============ -->
+    <section class="section section-shea" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <p class="section-label"><span>06</span> Questions</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </header>
+
+        <div class="accordion">
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Will the system work when the internet goes off?</button></h3>
+            <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
+              <p>Yes, for features that run locally. Lighting, fans, locks, the hall screen and locally configured schedules are handled by a hub inside your property, so they keep working without internet. Features that rely on cloud services, such as remote access from outside the property, cloud voice assistants and some notifications, pause until the connection returns. We confirm which features run locally for your specific devices before installation.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">What happens during a power outage?</button></h3>
+            <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
+              <p>A power outage is different from an internet outage. Automation needs electricity, so mains-powered lights, fans and AC stop when the power goes, as they would without automation. Some devices, such as certain smart locks, run on their own batteries, depending on the model. A backup power solution, such as a UPS or inverter, can keep selected items like the hub, router and a few lights running. We can advise on what to put on backup during the survey.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Can you automate my existing wiring?</button></h3>
+            <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn" hidden>
+              <p>Often, yes. Many smart switches and relays fit into existing switch boxes. Some need a neutral wire or more space behind the switch, and older wiring may need attention first. We check this during the survey and tell you what is possible before you commit.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Can I automate a rented apartment?</button></h3>
+            <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-btn" hidden>
+              <p>Usually, yes. There are options that avoid permanent changes, such as plug-in devices and battery-powered sensors. Anything fixed, such as replacing switches or a door lock, should be agreed with your landlord first.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Can I control my home from my phone?</button></h3>
+            <div class="acc-panel" id="faq-5" role="region" aria-labelledby="faq-5-btn" hidden>
+              <p>Yes. At the property, compatible systems can be controlled from your phone over the local network. Controlling things while you are away needs an internet connection at the property and on your phone.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">Can the company access my cameras or smart locks?</button></h3>
+            <div class="acc-panel" id="faq-6" role="region" aria-labelledby="faq-6-btn" hidden>
+              <p>Access permissions, data handling and remote access depend on the devices and how the system is configured. We will explain who has access to what before handover, and you can ask for any access to be changed or removed. <span class="ph-tag">[Company access and data policy: to be confirmed]</span></p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-btn">What happens if a device stops working?</button></h3>
+            <div class="acc-panel" id="faq-7" role="region" aria-labelledby="faq-7-btn" hidden>
+              <p>Contact us and we will help work out the cause, whether it is a setting, the network or the device itself. Faulty devices may be covered by the manufacturer’s warranty, which varies by product. Ongoing troubleshooting is part of the care plan.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-btn">Is installation covered by a warranty?</button></h3>
+            <div class="acc-panel" id="faq-8" role="region" aria-labelledby="faq-8-btn" hidden>
+              <p><span class="ph-tag">[Installation warranty terms: to be confirmed]</span> Device warranties are provided by the manufacturers and vary by product. We will give you the details in writing with your quote.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-heading"><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-btn">Can I add more devices later?</button></h3>
+            <div class="acc-panel" id="faq-9" role="region" aria-labelledby="faq-9-btn" hidden>
+              <p>Yes, as long as the new devices are compatible with your hub. We plan the system with room to grow, so you can start small and add rooms or features later.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-label"><span>07</span> Contact</p>
+          <h2 id="contact-title">Book a survey</h2>
+          <p>Tell us about your property and we will arrange a visit to see what is possible.</p>
+
+          <a class="btn btn-whatsapp" id="whatsapp-link" href="#contact">Message us on WhatsApp</a>
+          <p class="config-note" id="whatsapp-note" hidden role="status">The WhatsApp number has not been set yet. Business owner: add it to <code>CONFIG.whatsappNumber</code> in script.js.</p>
+
+          <dl class="contact-list">
+            <div><dt>Phone</dt><dd data-contact="phone"><a href="tel:+233599980960">059 998 0960</a></dd></div>
+            <div><dt>Email</dt><dd data-contact="email"><a href="mailto:danielbassaw590@gmail.com">danielbassaw590@gmail.com</a></dd></div>
+            <div><dt>Location</dt><dd>Community 25, Tema, Ghana</dd></div>
+            <div><dt>Service area</dt><dd><span class="ph" data-config="serviceArea">Tema and Accra</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form class="enquiry-form" id="enquiry-form" novalidate aria-describedby="form-intro">
+            <p class="form-intro" id="form-intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+            <div class="package-chip" id="package-chip" hidden>
+              <span>Selected: <strong data-bind="packageName"></strong></span>
+              <button type="button" class="chip-clear" id="package-clear">Remove<span class="sr-only"> selected package</span></button>
+            </div>
+            <input type="hidden" name="package" id="package-field" value="">
+
+            <div class="field">
+              <label for="f-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field-error" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone number <span aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-phone-hint f-phone-err">
+              <p class="field-hint" id="f-phone-hint">A Ghanaian number, e.g. 024 123 4567 or +233 24 123 4567</p>
+              <p class="field-error" id="f-phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email address <span class="optional">(optional)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-err">
+              <p class="field-error" id="f-email-err"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-property">Property type <span aria-hidden="true">*</span></label>
+                <select id="f-property" name="property" required aria-describedby="f-property-err">
+                  <option value="">Choose one</option>
+                  <option value="short-let">Short-let apartment</option>
+                  <option value="office">Office</option>
+                  <option value="residential">Residential home</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="field-error" id="f-property-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-location">City or location <span aria-hidden="true">*</span></label>
+                <input id="f-location" name="location" type="text" autocomplete="address-level2" required aria-describedby="f-location-err">
+                <p class="field-error" id="f-location-err"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-message">What would you like automated? <span aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="4" required aria-describedby="f-message-err"></textarea>
+              <p class="field-error" id="f-message-err"></p>
+            </div>
+
+            <button class="btn btn-primary btn-submit" type="submit">Send enquiry</button>
+            <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+              <p><strong>Thank you for your interest!</strong> This is a concept form. No information has been sent.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><span class="ph" data-config="companyName">InstallEase</span></p>
+        <p>Home and office automation that keeps working when the internet goes off. Based in Community 25, <span class="ph" data-config="city">Tema</span>, Ghana. Serving Tema and Accra.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#offline">What works offline</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">© <span id="year">2026</span> <span class="ph" data-config="companyName">InstallEase</span>. <span class="ph-tag ph-tag-dark">[Business registration details: to be added]</span></p>
+    </div>
+  </footer>
+</body>
+</html>

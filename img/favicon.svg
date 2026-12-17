@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon placeholder: replace with the company's own mark when available. -->
+  <rect width="64" height="64" fill="#1F1B17"/>
+  <path d="M12 30 32 14l20 16v22H12z" fill="none" stroke="#F5EFE4" stroke-width="4" stroke-linejoin="miter"/>
+  <circle cx="32" cy="38" r="6" fill="#E8A33D"/>
+</svg>
