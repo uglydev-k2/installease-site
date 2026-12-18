@@ -605,11 +605,16 @@
       entries.forEach((entry) => {
         // Reveal on entry, and also anything a fast scroll or anchor jump has already carried past.
         if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
+        reveal(entry.target);
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-    $$('[data-reveal]').forEach((el) => io.observe(el));
+    const pending = new Set($$('[data-reveal]'));
+    function reveal(el) {
+      el.classList.add('is-in');
+      io.unobserve(el);
+      pending.delete(el);
+    }
+    pending.forEach((el) => io.observe(el));
     root.classList.add('motion');
 
     // Parallax: each photo drifts within its frame as the frame crosses the viewport.
@@ -628,7 +633,15 @@
       });
     };
     const queue = () => { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
-    window.addEventListener('scroll', queue, { passive: true });
+    // Backup for the observer: a fast flick can carry an element from below the screen to above it
+    // between two checks, so on each scroll reveal anything whose top has reached the screen.
+    const catchUp = () => {
+      if (!pending.size) return;
+      const limit = window.innerHeight * 0.92;
+      pending.forEach((el) => { if (el.getBoundingClientRect().top < limit) reveal(el); });
+    };
+    const onScroll = () => { catchUp(); queue(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', queue);
     update();
 
@@ -636,7 +649,7 @@
     reduce.addEventListener?.('change', (e) => {
       if (!e.matches) return;
       root.classList.remove('motion');
-      window.removeEventListener('scroll', queue);
+      window.removeEventListener('scroll', onScroll);
       layers.forEach((img) => img.style.removeProperty('--py'));
     });
   }

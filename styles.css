@@ -771,6 +771,32 @@ h4 { margin: 0; }
   .next-link:last-child { padding-right: var(--edge); }
 }
 
+/* Home: one row per page */
+.page-index { padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+.index-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--mist); }
+.index-link {
+  display: grid; grid-template-columns: 2.5rem 1fr auto; column-gap: var(--s-4); row-gap: var(--s-1); align-items: baseline;
+  padding: clamp(1.4rem, 1rem + 1.5vw, 2.2rem) 0; border-top: 1px solid var(--mist);
+  color: var(--charcoal); text-decoration: none;
+}
+.index-num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--laterite-text); grid-row: 1; }
+.index-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; grid-row: 1; transition: color 0.25s ease; }
+.index-desc { grid-column: 2 / 3; color: var(--earth-grey); max-width: 46ch; }
+.index-go { grid-row: 1; grid-column: 3; font-size: 1.5rem; color: var(--olive); transition: transform 0.3s ease; }
+.index-link:hover .index-name, .index-link:focus-visible .index-name { color: var(--olive); }
+.index-link:hover .index-go, .index-link:focus-visible .index-go { transform: translateX(8px); }
+.index-link:focus-visible { outline: 3px solid var(--olive); outline-offset: 4px; }
+@media (min-width: 900px) {
+  .index-link { grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 6fr) 3rem; align-items: center; }
+  .index-desc { grid-column: 3; grid-row: 1; }
+  .index-go { grid-column: 4; justify-self: end; }
+}
+.next-links-single .next-link { min-height: clamp(220px, 24vw, 320px); }
+@media (min-width: 900px) {
+  .next-links.next-links-single { grid-template-columns: 1fr; }
+  .next-links-single .next-link { padding-inline: var(--edge); }
+}
+
 /* ---------- 17b. Scroll motion ----------
    Only active when script.js has set .motion (which it never does under reduced motion).
    Content rises into place as it enters; photos open with an upward wipe and drift slowly. */
