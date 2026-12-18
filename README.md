@@ -27,6 +27,10 @@ The page shows no placeholder text to visitors. These are worth adding when you 
 
 The header and footer are repeated in each file, so a change to the menu or footer must be made in all six. Each inner page ends with a link to the next one. "Request a quote" links open `contact.html?package=…` and the form preselects that package.
 
+## Publishing changes
+
+GitHub Pages tells browsers to keep files for 10 minutes. Each page loads `styles.css?v=…` and `script.js?v=…`; after editing either file, change that number in all six pages so visitors get the new version straight away.
+
 ## Enquiry form
 
 The form checks the details, then offers **Send on WhatsApp** or **Send by email** with the enquiry written out. Nothing is stored or sent by the website itself; the visitor sends it from their own app.
