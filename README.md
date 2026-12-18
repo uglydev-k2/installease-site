@@ -10,9 +10,19 @@ The page shows no placeholder text to visitors. These are worth adding when you 
 | Where | What |
 |---|---|
 | `script.js` → `CONFIG` | Contact details (all set; edit here if they change) |
-| `index.html` → Care plan | Currently says pricing, response times and visit frequency are agreed after installation. Add real terms if you want them public |
-| `index.html` → FAQ | Warranty answer says terms come in writing with the quote; data/access answer is general |
-| `index.html` → footer | Business registration details (an HTML comment marks the spot) |
+| `packages.html` → Care plan | Currently says pricing, response times and visit frequency are agreed after installation. Add real terms if you want them public |
+| `contact.html` → FAQ | Warranty answer says terms come in writing with the quote; data/access answer is general |
+| All three pages → footer | Business registration details (an HTML comment marks the spot) |
+
+## Pages
+
+| File | What's on it |
+|---|---|
+| `index.html` | Hero, live demo, problems we solve, how it works, what works offline, links to the other pages |
+| `packages.html` | The four packages and the care plan |
+| `contact.html` | Consultation form, WhatsApp/phone/email, FAQ |
+
+The header and footer are repeated in each file, so a change to the menu or footer must be made in all three. "Request a quote" links open `contact.html?package=…` and the form preselects that package.
 
 ## Enquiry form
 

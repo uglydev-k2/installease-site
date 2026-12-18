@@ -740,6 +740,37 @@ h4 { margin: 0; }
 .credits { color: #9A9086; max-width: 90ch; }
 @media (min-width: 1024px) { .footer-bottom { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-6); } .credits { text-align: right; justify-self: end; } }
 
+/* ---------- 17a. Multi-page: page titles, current page, links out ---------- */
+.page-first { padding-top: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); }
+.page-title { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; }
+.primary-nav a[aria-current="page"] { color: var(--olive); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+.next-links { display: grid; }
+.next-link {
+  display: flex; flex-direction: column; gap: var(--s-4); justify-content: space-between;
+  min-height: clamp(260px, 30vw, 380px);
+  padding: clamp(2.5rem, 2rem + 3vw, 5rem) var(--edge);
+  background: var(--shea); color: var(--charcoal); text-decoration: none;
+  border-top: 1px solid var(--mist);
+  transition: background-color 0.3s ease;
+}
+.next-link-dark { background: var(--olive); color: var(--ivory); border-top-color: var(--olive); }
+.next-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3-lg); line-height: 1.08; letter-spacing: -0.02em; max-width: 18ch; }
+.next-go { font-weight: 600; color: var(--olive); display: inline-flex; gap: 0.5em; align-items: center; }
+.next-link-dark .next-go { color: var(--ivory); }
+.next-go span { transition: transform 0.3s ease; }
+.next-link:hover .next-go span, .next-link:focus-visible .next-go span { transform: translateX(6px); }
+.next-link:hover { background: #ECE3D3; }
+.next-link-dark:hover { background: var(--olive-dark, #47502F); }
+.next-link-dark:focus-visible { outline-color: var(--ivory); }
+.next-link:focus-visible { outline: 3px solid var(--olive); outline-offset: -6px; }
+@media (min-width: 900px) {
+  .next-links { grid-template-columns: 1fr 1fr; }
+  .next-link { padding-inline: clamp(2rem, 4vw, 4.5rem); }
+  .next-link:first-child { padding-left: var(--edge); }
+  .next-link:last-child { padding-right: var(--edge); }
+}
+
 /* ---------- 17b. Scroll motion ----------
    Only active when script.js has set .motion (which it never does under reduced motion).
    Content rises into place as it enters; photos open with an upward wipe and drift slowly. */

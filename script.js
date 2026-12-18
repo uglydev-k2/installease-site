@@ -323,7 +323,8 @@
 
     // "Explore the system": after the anchor jump, move focus into the demo.
     $$('[data-cta="explore"]').forEach((link) => link.addEventListener('click', () => {
-      setTimeout(() => $('#demo').focus({ preventScroll: true }), 0);
+      const demo = $('#demo');
+      if (demo) setTimeout(() => demo.focus({ preventScroll: true }), 0);
     }));
   }
 
@@ -372,6 +373,8 @@
   }
 
   function initPackages() {
+    // Package links on packages.html are plain links to contact.html?package=…; only the contact page has the form.
+    if (!$('#enquiry-form')) return;
     $$('[data-package]').forEach((link) => link.addEventListener('click', (event) => {
       event.preventDefault();
       selectPackage(link.dataset.package, link.dataset.property);
@@ -380,6 +383,15 @@
       $('#f-name').focus({ preventScroll: true });
     }));
     $('#package-clear').addEventListener('click', clearPackage);
+
+    // Arriving from a package link: preselect it, but only for packages the site actually offers.
+    const params = new URLSearchParams(window.location.search);
+    const pkg = params.get('package');
+    const known = ['Short-let Automation', 'Office Automation', 'Home Starter', 'Complete Home Automation', 'Care plan'];
+    if (pkg && known.includes(pkg)) {
+      const prop = params.get('property');
+      selectPackage(pkg, ['short-let', 'office', 'residential'].includes(prop) ? prop : '');
+    }
   }
 
   function whatsappMessage() {
@@ -591,7 +603,8 @@
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+        // Reveal on entry, and also anything a fast scroll or anchor jump has already carried past.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
         entry.target.classList.add('is-in');
         io.unobserve(entry.target);
       });
