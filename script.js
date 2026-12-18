@@ -551,10 +551,43 @@
     if (reduce.matches || !('IntersectionObserver' in window)) return;
     const root = document.documentElement;
 
+    // Hero headline: wrap each word so it can rise in on its own beat.
+    // The heading keeps its full text as its accessible name; the word spans are hidden from screen readers.
+    const headline = $('#hero-title');
+    let wordCount = 0;
+    if (headline) {
+      headline.setAttribute('aria-label', headline.textContent.replace(/\s+/g, ' ').trim());
+      const splitWords = (node) => {
+        Array.from(node.childNodes).forEach((child) => {
+          if (child.nodeType === Node.ELEMENT_NODE) { splitWords(child); return; }
+          if (child.nodeType !== Node.TEXT_NODE) return;
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const word = document.createElement('span');
+            word.className = 'word';
+            word.setAttribute('aria-hidden', 'true');
+            word.style.setProperty('--w', String(wordCount++));
+            word.textContent = part;
+            frag.appendChild(word);
+          });
+          child.replaceWith(frag);
+        });
+      };
+      splitWords(headline);
+      headline.classList.add('is-split');
+    }
+
     // Stagger the children of each reveal group.
     $$('[data-reveal="group"]').forEach((group) => {
       Array.from(group.children).forEach((child, i) => child.style.setProperty('--i', String(i)));
     });
+    // Let the lede and buttons follow once most of the headline has landed.
+    if (headline && wordCount) {
+      const after = Array.from(headline.parentElement.children).slice(Array.from(headline.parentElement.children).indexOf(headline) + 1);
+      after.forEach((el, k) => el.style.setProperty('--i', String(2 + wordCount * 0.75 + k)));
+    }
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

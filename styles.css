@@ -766,6 +766,18 @@ h4 { margin: 0; }
   /* Slow drift, driven by --py from script.js; the 1.1 scale keeps the frame edges covered */
   .motion [data-parallax] { transform: translate3d(0, var(--py, 0px), 0) scale(1.1); will-change: transform; }
 
+  /* Hero headline: words rise in one after another */
+  .motion .hero-copy h1.is-split { opacity: 1; transform: none; }
+  .motion .is-split .word {
+    display: inline-block; opacity: 0; transform: translate3d(0, 0.5em, 0) rotate(2deg); filter: blur(6px);
+    transform-origin: left bottom;
+  }
+  .motion .is-in > .is-split .word {
+    opacity: 1; transform: none; filter: none;
+    transition: opacity 0.8s var(--ease-out), transform 1s var(--ease-out), filter 0.8s var(--ease-out);
+    transition-delay: calc(var(--w, 0) * 85ms + 150ms);
+  }
+
   /* Hero photo settles in on load */
   .motion .hero-photo { animation: hero-settle 2.2s var(--ease-out) both; }
   @keyframes hero-settle { from { scale: 1.08; opacity: 0.35; } to { scale: 1; opacity: 1; } }
